@@ -46,11 +46,20 @@ h2{font-size:32px;margin-bottom:24px;color:var(--color-gold)}
 ol{list-style:decimal;padding-left:18px}li::marker{color:var(--color-gold)}
 @media(max-aspect-ratio: 4/5), (max-width:767px) and (orientation:portrait){
  header,footer{height:9svh}.guide{padding:10px;gap:6px;font-size:10px}.brand{gap:4px}.brand img{width:42px}
- .middle{flex-direction:column;justify-content:center}.visual{position:relative;left:auto;top:auto;translate:none;width:min(95vw,39svh);flex:none}
+ .middle{flex-direction:column;justify-content:center}.visual{position:relative;left:auto;top:auto;translate:none;width:min(95vw,39svh);height:min(95vw,39svh);min-height:0;flex:none}
  .copy{margin:0;text-align:center;display:flex;flex-direction:column;align-items:center}.kicker{font-size:10px;gap:10px}.kicker:before,.kicker:after{content:'';width:25px;height:1px;background:currentColor}
  h1{font-size:min(14vw,7.9svh);margin:1.4svh 0 2svh}p{width:min(88vw,44ch);font-size:clamp(14px,1.8svh,18px);line-height:1.4;text-wrap:balance}
  .cta{padding:13px 20px;margin-top:2.2svh;font-size:11px;gap:18px}.scroll{font-size:9px;letter-spacing:.1em;gap:5px}.counter{margin:0;gap:6px;font-size:12px}.counter span{width:36px}.circle{width:36px}
 }
 @media(max-height:600px) and (orientation:landscape){header,footer{height:15svh}.guide,.cta{padding:9px 15px}.circle{width:34px}p{font-size:14px;width:42vw;line-height:1.3}h1{font-size:12svh;margin:2svh 0}.cta{margin-top:2svh}.kicker{font-size:10px}}
+.visual{--travel:0%;left:calc(74% + var(--travel))}
+.steam{position:absolute;inset:-8% 0 8%;opacity:0;mix-blend-mode:screen;mask-image:radial-gradient(ellipse,black 25%,transparent 70%)}
+.steam img{position:absolute;width:100%;animation:rise 6s linear infinite}
+.steam img+img{animation-delay:-3s;scale:-1 1}
+@keyframes rise{0%{transform:translateY(23%) scale(.7);opacity:0}45%{opacity:.8}100%{opacity:0;transform:translateY(-32%) scale(1.2)}}
+.fresh{clip-path:inset(0 0 0 0)}.roast{clip-path:inset(0 100% 0 0)}
+@media(prefers-reduced-motion:no-preference) and (min-aspect-ratio: 4/5) and (min-width:768px), (prefers-reduced-motion:no-preference) and (orientation:landscape){.middle[data-chapter='1'] .copy{margin-left:57%}}
+@media(max-aspect-ratio:4/5), (max-width:767px) and (orientation:portrait){.visual{left:auto}}
+@media(prefers-reduced-motion:reduce){.steam{display:none}.middle[data-chapter='2'] .fresh{display:none}.middle[data-chapter='2'] .roast{clip-path:none}}
 @media(max-width:880px){nav{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

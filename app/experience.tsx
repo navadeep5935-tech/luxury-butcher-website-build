@@ -42,14 +42,23 @@ export default function Experience() {
         setIndex(Math.round(motion.step))
         motion.draw()
       }
-      const timeline = gsap.timeline({defaults:{ease:'none',duration:2},scrollTrigger:{trigger:stage,start:'top top',end:'bottom bottom',scrub:reduce?true:.38}})
+      const timeline = gsap.timeline({defaults:{ease:'none',duration:2},scrollTrigger:{trigger:stage,start:'top top',end:'bottom bottom',scrub:reduce?true:.48,snap:reduce?undefined:{snapTo:(value:number)=>Math.abs(value-Math.round(value*2)/2)<.11?value:Math.round(value*2)/2,inertia:false,directional:false,delay:.18,duration:{min:.25,max:.62},ease:'power2.inOut'}}})
       timeline.to(motion,{step:2,onUpdate:update},0)
       if (!reduce) {
+        for (const start of [0,1]) {
+          timeline.to('.visual',{duration:.56,'--travel':start?'0%':'-48%',ease:'power2.inOut'},start+.22)
+            .to('.copy',{duration:.24,opacity:0,scale:.94,ease:'power2.in'},start+.23)
+            .to('.copy',{duration:.24,opacity:1,scale:1,ease:'power2.out'},start+.53)
+            .to('.scene',{duration:.29,scale:1.16,yoyo:true,repeat:1,ease:'sine.inOut'},start+.21)
+        }
+        timeline.to('.steam',{opacity:.65,duration:.56},1.44)
+        gsap.from('.visual > .arrival',{scale:.74,rotation:14,duration:1.6,ease:'power3.out'})
         if(!supported) {
           timeline.to(fallback.firstElementChild,{rotationZ:165,rotationX:22,transformPerspective:1100},0)
           timeline.to(fallback.lastElementChild,{rotationY:24,rotationZ:-47,scale:1.04,yoyo:true,repeat:1,duration:1,transformPerspective:1100},0)
+          timeline.fromTo('.roast',{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:.58},1.22)
+          timeline.to('.fresh',{clipPath:'inset(0 0 0 100%)',duration:.58},1.22)
         }
-        gsap.from('.scene',{scale:.82,rotation:9,duration:1.3,ease:'power3.out'})
         const x = gsap.quickTo(motion,'x',{duration:.8,onUpdate:()=>motion.draw()})
         const y = gsap.quickTo(motion,'y',{duration:.8,onUpdate:()=>motion.draw()})
         const move = (e:PointerEvent) => {
@@ -62,7 +71,7 @@ export default function Experience() {
     return ()=>mm.revert()
   },{scope:root})
   useGSAP(()=>{
-    if(!matchMedia('(prefers-reduced-motion: reduce)').matches) gsap.from('.copy > *',{opacity:0,y:22,rotationX:-18,stagger:.065,duration:.65,ease:'power3.out'})
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches) gsap.from('.copy > *',{opacity:0,y:36,rotationX:-35,clipPath:'inset(0 0 100% 0)',stagger:.07,duration:.85,ease:'power3.out'})
   },{scope:root,dependencies:[index],revertOnUpdate:true})
   const [ ,kicker,title,emphasis,description,action] = chapters[index]
   return <main ref={root}>
@@ -72,11 +81,16 @@ export default function Experience() {
         <nav className="hidden items-center gap-10 md:flex" aria-label="Chapters">{chapters.map(([name],i)=><button aria-current={index===i?'step':undefined} key={name} onClick={()=>go(i)}>{name}</button>)}</nav>
         <button className="guide" onClick={()=>guide.current?.showModal()}>Steak guide <ArrowUpRight size={17}/></button>
       </header>
-      <div className="middle">
-        <div className="visual" aria-hidden="true"><div className="scene size-full">
-          <div className="fallback" hidden={loaded && webgl}><img src="/seasoning.webp" alt=""/><img src={index===2?'/seared.webp':'/ribeye.webp'} alt=""/></div>
-          {webgl && <Scene motion={motion} ready={ready}/>}
-          </div>
+      <div className="middle" data-chapter={index}>
+        <div className="visual" aria-hidden="true">
+          <div className="arrival size-full"><div className="scene size-full">
+            <div className="fallback" hidden={loaded && webgl}>
+              <img src="/seasoning.webp" alt=""/>
+              <div className="absolute inset-0"><img className="fresh" src="/ribeye.webp" alt=""/><img className="roast" src="/seared.webp" alt=""/></div>
+            </div>
+            {webgl && <Scene motion={motion} ready={ready}/>}
+          </div></div>
+          <div className="steam"><img src="/steam.webp" alt=""/><img src="/steam.webp" alt=""/></div>
         </div>
         <section className="copy" aria-live="polite">
           <div className="kicker">{kicker}</div>
